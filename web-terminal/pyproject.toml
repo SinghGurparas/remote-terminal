@@ -1,0 +1,12 @@
+[project]
+name = "remote-terminal"
+version = "1.0.0"
+description = "Phone-accessible web terminal for the local user, authenticated through PAM."
+requires-python = ">=3.11"
+dependencies = ["aiohttp", "typing_extensions"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

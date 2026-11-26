@@ -1,0 +1,85 @@
+[server]
+bind_host = "127.0.0.1"
+port = 8765
+require_forwarded_https = true
+client_ip_header = "X-Forwarded-For"
+allowed_origins = []
+max_request_body_bytes = 4096
+max_ws_message_bytes = 65536
+shutdown_grace_s = 5
+web_root = "web"
+
+[logging]
+level = "INFO"
+format = "json"
+file = ""
+
+[paths]
+state_dir = "~/.local/state/remote-terminal"
+
+[auth]
+pam_service = "login"
+url_token_bytes = 32
+url_token_ttl_s = 600
+preauth_ttl_s = 300
+require_totp = "auto"
+totp_digits = 6
+totp_period_s = 30
+totp_skew_steps = 1
+min_response_ms = 300
+max_password_length = 1024
+max_token_length = 256
+
+[auth.rate_limit]
+per_ip_max_failures = 3
+global_max_failures = 3
+failure_window_s = 900
+lockout_s = 300
+backoff_base_s = 1.0
+backoff_max_s = 30.0
+max_tracked_ips = 10000
+
+[session]
+idle_timeout_s = 21600
+absolute_timeout_s = 86400
+ws_heartbeat_s = 20
+watchdog_interval_s = 1.0
+backlog_bytes = 65536
+cookie_name = "__Host-rt_session"
+preauth_cookie_name = "__Host-rt_pre"
+
+[terminal]
+shell = ""
+fallback_shell = "/bin/sh"
+shell_args = ["-l"]
+term = "xterm-256color"
+default_cols = 80
+default_rows = 24
+min_cols = 20
+max_cols = 500
+min_rows = 5
+max_rows = 200
+read_chunk_bytes = 65536
+output_queue_max_chunks = 64
+kill_grace_s = 3
+env_passthrough = ["PATH", "LANG", "LC_ALL", "TZ"]
+
+[inhibit]
+enabled = true
+macos_caffeinate_flags = ["-i", "-s"]
+linux_what = "sleep:idle"
+linux_why = "Remote terminal session active"
+linux_who = "remote-terminal"
+
+[tunnel]
+provider = "tailscale"
+
+[tunnel.tailscale]
+binary = "tailscale"
+https_port = 8443
+command_timeout_s = 10
+
+[tunnel.cloudflared]
+binary = "cloudflared"
+startup_timeout_s = 30
+accept_edge_tls_termination = false

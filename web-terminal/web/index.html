@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Remote Terminal</title>
+    <link rel="stylesheet" href="/static/vendor/xterm.css" />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main id="login-view" class="panel" hidden>
+      <h1>Remote Terminal</h1>
+      <form id="login-form" autocomplete="off">
+        <label>User <input id="username" type="text" readonly /></label>
+        <label>
+          Password
+          <input id="password" type="password" autocomplete="current-password" required />
+        </label>
+        <label id="totp-row" hidden>
+          One-time code
+          <input id="totp" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" />
+        </label>
+        <button type="submit">Sign in</button>
+        <p id="status" role="status"></p>
+      </form>
+    </main>
+    <section id="terminal-view" hidden>
+      <div id="reconnect-banner" class="banner" hidden>Connection lost. Reconnecting...</div>
+      <div id="terminal"></div>
+      <div id="extra-keys" aria-label="Extra keys"></div>
+    </section>
+    <script src="/static/vendor/xterm.js"></script>
+    <script src="/static/vendor/addon-fit.js"></script>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
